@@ -22,7 +22,7 @@ public class ProviderDashboardActivity extends AppCompatActivity {
 
     private TextView tvGreeting, tvTodayCount, tvPendingCount, tvServicesCount;
     private MaterialCardView cardManageServices, cardAvailability, cardRequests, cardAppointments;
-    private MaterialButton btnLogout;
+    private MaterialButton btnProfile, btnLogout;
 
     private FirebaseAuth mAuth;
     private FirebaseFirestore db;
@@ -60,6 +60,7 @@ public class ProviderDashboardActivity extends AppCompatActivity {
         cardRequests = findViewById(R.id.cardRequests);
         cardAppointments = findViewById(R.id.cardAppointments);
 
+        btnProfile = findViewById(R.id.btnProfile);
         btnLogout = findViewById(R.id.btnLogout);
     }
 
@@ -74,6 +75,8 @@ public class ProviderDashboardActivity extends AppCompatActivity {
         cardRequests.setOnClickListener(v -> comingSoon("Requests"));
         cardAppointments.setOnClickListener(v -> comingSoon("Appointments"));
 
+        btnProfile.setOnClickListener(v ->
+                startActivity(new Intent(this, ProviderProfileActivity.class)));
         btnLogout.setOnClickListener(v -> confirmLogout());
     }
 
