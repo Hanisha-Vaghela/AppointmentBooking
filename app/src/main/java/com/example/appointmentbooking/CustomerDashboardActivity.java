@@ -71,7 +71,8 @@ public class CustomerDashboardActivity extends AppCompatActivity {
      */
     private void setClickListeners() {
         cardUpcoming.setOnClickListener(v -> comingSoon("Appointment details"));
-        cardBrowse.setOnClickListener(v -> comingSoon("Browse Services"));
+        cardBrowse.setOnClickListener(v ->
+                startActivity(new Intent(this, ServiceListActivity.class)));
         cardMyAppointments.setOnClickListener(v -> comingSoon("My Appointments"));
         cardProfile.setOnClickListener(v ->
                 startActivity(new Intent(this, CustomerProfileActivity.class)));

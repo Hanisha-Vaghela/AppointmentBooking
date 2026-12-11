@@ -45,7 +45,15 @@ public class ProviderDashboardActivity extends AppCompatActivity {
         initViews();
         setClickListeners();
         loadProviderName(user.getUid());
-        loadSummary();
+    }
+
+    /** Refresh the numbers every time the screen comes back (for example after adding a service). */
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (mAuth.getCurrentUser() != null && tvServicesCount != null) {
+            loadSummary();
+        }
     }
 
     /** Connect Java variables with the views in the XML file. */
@@ -70,7 +78,8 @@ public class ProviderDashboardActivity extends AppCompatActivity {
      * When you create a screen, replace the toast with startActivity(...).
      */
     private void setClickListeners() {
-        cardManageServices.setOnClickListener(v -> comingSoon("Manage Services"));
+        cardManageServices.setOnClickListener(v ->
+                startActivity(new Intent(this, ManageServicesActivity.class)));
         cardAvailability.setOnClickListener(v -> comingSoon("Availability"));
         cardRequests.setOnClickListener(v -> comingSoon("Requests"));
         cardAppointments.setOnClickListener(v -> comingSoon("Appointments"));
@@ -94,13 +103,20 @@ public class ProviderDashboardActivity extends AppCompatActivity {
 
     /**
      * Summary numbers (appointments today, pending requests, services).
-     * TODO: fill these from Firestore once the appointments and services
-     * collections exist. For now they show 0.
+     * The services count is read from Firestore.
+     * TODO: fill "Today" and "Pending" once the appointments collection exists.
      */
     private void loadSummary() {
         tvTodayCount.setText("0");
         tvPendingCount.setText("0");
         tvServicesCount.setText("0");
+
+        // Count the services that belong to this provider
+        db.collection(Constants.COLLECTION_SERVICES)
+                .whereEqualTo("providerId", mAuth.getCurrentUser().getUid())
+                .get()
+                .addOnSuccessListener(snapshots ->
+                        tvServicesCount.setText(String.valueOf(snapshots.size())));
     }
 
     private void comingSoon(String feature) {
