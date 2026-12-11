@@ -72,6 +72,7 @@ public class ProviderDashboardActivity extends AppCompatActivity {
         btnLogout = findViewById(R.id.btnLogout);
     }
 
+
     /**
      * Each card will open its own screen later.
      * Those screens do not exist yet, so for now we show a short message.
@@ -80,7 +81,13 @@ public class ProviderDashboardActivity extends AppCompatActivity {
     private void setClickListeners() {
         cardManageServices.setOnClickListener(v ->
                 startActivity(new Intent(this, ManageServicesActivity.class)));
-        cardAvailability.setOnClickListener(v -> comingSoon("Availability"));
+        cardAvailability.setOnClickListener(v ->
+                startActivity(new Intent(
+                                this,
+                                ManageAvailabilityActivity.class
+                        )
+//                comingSoon("Availability")
+        );
         cardRequests.setOnClickListener(v -> comingSoon("Requests"));
         cardAppointments.setOnClickListener(v -> comingSoon("Appointments"));
 
