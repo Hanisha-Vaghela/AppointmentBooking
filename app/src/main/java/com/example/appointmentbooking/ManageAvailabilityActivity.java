@@ -42,10 +42,19 @@ public class ManageAvailabilityActivity extends AppCompatActivity {
     private AvailabilityRepository repository;
     private String uid;
 
-    private static class DayViews {
-        CheckBox enabled;
-        Button start, end, breakStart, breakEnd;
-    }
+//    private static class DayViews {
+//        CheckBox enabled;
+//        Button start, end, breakStart, breakEnd;
+//    }
+private static class DayViews {
+    CheckBox enabled;
+    CheckBox breakEnabled;
+
+    Button start;
+    Button end;
+    Button breakStart;
+    Button breakEnd;
+}
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

@@ -82,12 +82,10 @@ public class ProviderDashboardActivity extends AppCompatActivity {
         cardManageServices.setOnClickListener(v ->
                 startActivity(new Intent(this, ManageServicesActivity.class)));
         cardAvailability.setOnClickListener(v ->
-                startActivity(new Intent(
-                                this,
-                                ManageAvailabilityActivity.class
-                        )
+                startActivity(new Intent(this,ManageAvailabilityActivity.class)
+                ));
 //                comingSoon("Availability")
-        );
+
         cardRequests.setOnClickListener(v -> comingSoon("Requests"));
         cardAppointments.setOnClickListener(v -> comingSoon("Appointments"));
 
